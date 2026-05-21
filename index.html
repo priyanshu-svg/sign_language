@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signlingo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #131f24;
+      --sidebar: #0f1720;
+      --card: #18242c;
+      --card-2: #101920;
+      --border: #2d3c45;
+      --border-2: #31424b;
+      --text: #ffffff;
+      --muted: #aab6bd;
+      --green: #58cc02;
+      --green-dark: #0f2a00;
+    }
+
+    body {
+      font-family: 'Inter', Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .app {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 250px;
+      background: var(--sidebar);
+      border-right: 2px solid #22313a;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--green);
+      margin-bottom: 30px;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: #18242c;
+      color: #dce4e8;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 700;
+      transition: 0.25s ease;
+    }
+
+    .nav-btn:hover {
+      background: #22313a;
+      transform: translateX(4px);
+    }
+
+    .nav-btn.active {
+      background: var(--green);
+      color: #0f1720;
+    }
+
+    .sidebar-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .small-text {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 30px;
+      overflow-y: auto;
+    }
+
+    .page {
+      display: none;
+      animation: fadePage 0.4s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .page-header {
+      margin-bottom: 24px;
+    }
+
+    .page-header h1 {
+      font-size: 42px;
+      margin-bottom: 8px;
+    }
+
+    .page-header p {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+    }
+
+    .hero-text, .card, .story-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #2d4427;
+      color: #a9ff6a;
+      font-size: 14px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .hero-text h1 {
+      font-size: 52px;
+      line-height: 1.08;
+      margin: 20px 0 14px;
+    }
+
+    .hero-text p {
+      color: #c7d0d6;
+      font-size: 18px;
+      line-height: 1.7;
+      max-width: 760px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .primary-btn, .secondary-btn, .text-btn {
+      cursor: pointer;
+      font-weight: 800;
+      transition: 0.25s ease;
+    }
+
+    .primary-btn {
+      background: var(--green);
+      color: #0f1720;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 14px;
+      font-size: 15px;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(88, 204, 2, 0.2);
+    }
+
+    .secondary-btn {
+      background: transparent;
+      color: white;
+      border: 1px solid #3d4c55;
+      padding: 13px 22px;
+      border-radius: 14px;
+      font-size: 15px;
+    }
+
+    .secondary-btn:hover {
+      background: #22313a;
+    }
+
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border-2);
+      padding: 14px;
+      border-radius: 16px;
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .two-grid,
+    .profile-grid,
+    .practice-grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .two-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .profile-grid {
+      grid-template-columns: 1fr 2fr;
+    }
+
+    .practice-grid {
+      grid-template-columns: 2fr 1fr;
+    }
+
+    .gradient-card {
+      background: linear-gradient(135deg, #18242c, #22313a);
+    }
+
+    .muted {
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+
+    .form-group {
+      margin-top: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #dbe4e8;
+      font-weight: 600;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border-2);
+      background: var(--card-2);
+      color: white;
+      outline: none;
+      font-size: 15px;
+    }
+
+    .full-btn {
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    .switch-text {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .text-btn {
+      background: none;
+      border: none;
+      color: var(--green);
+      margin-left: 6px;
+      font-size: 14px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .feature-list {
+      margin-top: 12px;
+      padding-left: 18px;
+      line-height: 2;
+      color: #d2dade;
+    }
+
+    .profile-card {
+      text-align: center;
+    }
+
+    .avatar {
+      width: 100px;
+      height: 100px;
+      background: #22313a;
+      border: 3px solid var(--green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      font-size: 42px;
+    }
+
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 18px 0 10px;
+      color: #d7dfe3;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      background: #22313a;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #58cc02, #8dff47);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .profile-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .mini-box {
+      background: var(--card-2);
+      border: 1px solid var(--border-2);
+      padding: 16px;
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    .mini-box span {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .video-wrapper {
+      background: var(--card-2);
+      border: 2px dashed #40505a;
+      border-radius: 20px;
+      min-height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    video {
+      width: 100%;
+      max-height: 420px;
+      background: black;
+      border-radius: 16px;
+    }
+
+    canvas {
+      display: none;
+    }
+
+    .practice-actions {
+      display: flex;
+      gap: 14px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .sign-image-box {
+      background: var(--card-2);
+      border: 1px solid var(--border-2);
+      border-radius: 18px;
+      padding: 12px;
+      margin: 14px 0;
+      text-align: center;
+    }
+
+    .sign-image-box img {
+      width: 100%;
+      max-height: 240px;
+      object-fit: contain;
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    .sign-guide p,
+    .result-card p {
+      margin-top: 10px;
+      line-height: 1.7;
+      color: #d7dfe4;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .story-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      transition: 0.25s ease;
+    }
+
+    .story-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 26px rgba(0,0,0,0.2);
+    }
+
+    .story-card h3 {
+      color: var(--green);
+      margin-bottom: 12px;
+    }
+
+    .story-card p {
+      line-height: 1.7;
+      color: #d4dde1;
+    }
+
+    .helper-text {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+
+    .ok {
+      color: #8dff47;
+      font-weight: 700;
+    }
+
+    .bad {
+      color: #ff7b7b;
+      font-weight: 700;
+    }
+
+    @keyframes fadePage {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .two-grid,
+      .profile-grid,
+      .practice-grid,
+      .story-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        width: 92px;
+        padding: 14px 10px;
+      }
+
+      .logo {
+        font-size: 18px;
+      }
+
+      .nav-btn {
+        font-size: 12px;
+        padding: 10px;
+      }
+
+      .sidebar-card {
+        display: none;
+      }
+
+      .main-content {
+        padding: 18px;
+      }
+
+      .hero-text h1 {
+        font-size: 34px;
+      }
+
+      .page-header h1 {
+        font-size: 30px;
+      }
+    }
+
+    .motivation-img{
+width:100%;
+max-height:260px;
+object-fit:contain;
+border-radius:14px;
+margin-bottom:12px;
+background:#000;
+}
+
+
+.motivation-quote{
+  font-style:italic;
+  color:#8dff47;
+  margin-top:8px;
+}
+
+.motivation-placeholder{
+  height:200px;
+  background:#22313a;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:14px;
+  font-size:40px;
+  margin-bottom:12px;
+}
+
+    
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div>
+        <div class="logo">Signlingo</div>
+
+        <nav class="nav">
+          <button class="nav-btn" data-page="home">Home</button>
+          <button class="nav-btn active" data-page="login">Login</button>
+          <button class="nav-btn" data-page="profile">Profile</button>
+          <button class="nav-btn" data-page="practice">Practice</button>
+          <button class="nav-btn" data-page="motivation">Motivation</button>
+        </nav>
+      </div>
+
+      <div class="sidebar-card">
+        <p class="small-text">Learning Status</p>
+        <h3 id="sidebarStatus">Login to save progress</h3>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <!-- HOME -->
+      <section id="home" class="page active">
+        <div class="hero">
+          <div class="hero-text">
+            <span class="tag">✨ Smart Sign Practice</span>
+            <h1>Learn sign language in a fun and motivating way</h1>
+            <p>
+              Practice signs with your webcam, move from one level to the next,
+              earn XP, and keep yourself motivated every day.
+            </p>
+
+            <div class="hero-actions">
+              <button class="primary-btn" onclick="showPage('practice')">Start Practice</button>
+              <button class="secondary-btn" onclick="showPage('motivation')">See Motivation</button>
+            </div>
+
+            <p class="helper-text">
+              One correct sign clears the current level for now. Later you can make it 3 correct attempts if you want.
+            </p>
+          </div>
+
+          <div class="card">
+            <h2>Quick Stats</h2>
+
+            <div class="stat-box">
+              <span>🎯 Current Level</span>
+              <strong id="homeLevel">A</strong>
+            </div>
+
+            <div class="stat-box">
+              <span>⭐ XP</span>
+              <strong id="homeXP">0</strong>
+            </div>
+
+            <div class="stat-box">
+              <span>📚 Unlocked</span>
+              <strong id="homeUnlocked">A</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOGIN -->
+      <section id="login" class="page">
+        <div class="two-grid">
+          <div class="card">
+            <h1 id="authTitle">Login</h1>
+            <p class="muted">Login to save your level progress and XP.</p>
+
+            <div id="nameGroup" class="form-group hidden">
+              <label>Name</label>
+              <input type="text" id="name" placeholder="Enter your name" />
+            </div>
+
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="email" placeholder="Enter your email" />
+            </div>
+
+            <div class="form-group">
+              <label>Password</label>
+              <input type="password" id="password" placeholder="Enter your password" />
+            </div>
+
+  <button class="primary-btn full-btn" onclick="handleAuth()" id="authBtn">Login</button>
+
+  <p class="switch-text">
+    <span id="switchLabel">Don't have an account?</span>
+    <button class="text-btn" onclick="toggleAuthMode()" id="switchBtn">Sign up</button>
+  </p>
+</div>
+
+<div class="card gradient-card">
+            <h2>Why login?</h2>
+            <ul class="feature-list">
+              <li>Save XP points</li>
+              <li>Unlock next sign levels</li>
+              <li>Track your current alphabet level</li>
+              <li>Show all progress on profile page</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section id="profile" class="page">
+        <div class="page-header">
+          <h1>My Profile</h1>
+          <p>See your current level, XP, and unlocked signs.</p>
+        </div>
+
+        <div class="profile-grid">
+          <div class="card profile-card">
+            <div class="avatar">👤</div>
+            <h2 id="profileName">Guest User</h2>
+            <p id="profileEmail" class="muted">Not logged in</p>
+          </div>
+
+          <div class="card">
+            <h3>Progress</h3>
+
+            <div class="progress-row">
+              <span>XP Progress</span>
+              <span><span id="profileXP">0</span>/100</span>
+            </div>
+
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="profile-stats">
+              <div class="mini-box">
+                <span>Current Level</span>
+                <strong id="profileLevel">A</strong>
+              </div>
+
+              <div class="mini-box">
+                <span>Unlocked</span>
+                <strong id="profileUnlocked">A</strong>
+              </div>
+
+              <div class="mini-box">
+                <span>XP</span>
+                <strong id="profileXP2">0</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRACTICE -->
+      <section id="practice" class="page">
+        <div class="page-header">
+          <h1>Practice With Webcam</h1>
+          <p>Show the target sign and check whether it is correct.</p>
+        </div>
+
+        <div class="practice-grid">
+          <div class="card">
+            <div class="video-wrapper">
+              <video id="video" autoplay playsinline muted></video>
+              <canvas id="canvas" style="display:none;"></canvas>
+            </div>
+
+            <div class="practice-actions">
+              <button class="primary-btn" onclick="startCamera()">Start Camera</button>
+              <button class="secondary-btn" onclick="captureAndPredict()">Check Sign</button>
+            </div>
+
+            <p class="helper-text">
+              For real prediction, your backend Flask server must be running at
+              <strong>http://127.0.0.1:5000</strong>.
+            </p>
+          </div>
+
+          <div class="side-panel">
+            <div class="card sign-guide">
+              <h3>Current Sign Guide</h3>
+
+              <div class="sign-image-box">
+                <img id="signImage" src="" alt="Current Sign" />
+              </div>
+
+              <p><strong>Target:</strong> <span id="targetSign">A</span></p>
+              <p><strong>English:</strong> <span id="guideEn"></span></p>
+              <p><strong>Hindi:</strong> <span id="guideHi"></span></p>
+            </div>
+
+            <div class="card result-card">
+              <h3>Detection Result</h3>
+              <p><strong>Detected Sign:</strong> <span id="detectedSign">-</span></p>
+              <p><strong>Status:</strong> <span id="feedbackText">Show the sign to begin.</span></p>
+              <p><strong>Accuracy:</strong> <span id="accuracyText">0%</span></p>
+              <p><strong>XP Earned:</strong> <span id="xpEarned">0</span></p>
+              <p><strong>Current Level:</strong> <span id="currentLevelText">A</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MOTIVATION -->
+      <section id="motivation" class="page">
+        <div class="page-header">
+          <h1>Motivation Stories</h1>
+          <p>People who did amazing things despite disabilities.</p>
+        </div>
+
+        <div class="story-grid">
+
+<div class="story-card">
+
+<img src="image/madeline.jpg
+" class="motivation-img">
+
+<h3>Madeline Stuart</h3>
+
+<p>
+Madeline Stuart became the world's first professional model with Down syndrome.
+She walked international runways and proved that beauty has no limitations.
+</p>
+
+<p class="motivation-quote">
+"Confidence is the most beautiful thing you can wear."
+</p>
+
+</div>
+
+
+<div class="story-card">
+
+<img src="image/chris.jpg" class="motivation-img">
+
+<h3>Chris Nikic</h3>
+
+<p>
+Chris Nikic became the first person with Down syndrome to complete an Ironman triathlon,
+one of the toughest endurance races in the world.
+</p>
+
+<p class="motivation-quote">
+"You can achieve more than people expect."
+</p>
+
+</div>
+
+
+<div class="story-card">
+
+<img src="image/zack.jpg" class="motivation-img">
+
+<h3>Zack Gottsagen</h3>
+
+<p>
+Zack Gottsagen became a Hollywood actor and starred in the movie
+"The Peanut Butter Falcon", inspiring millions.
+</p>
+
+<p class="motivation-quote">
+"Follow your dreams."
+</p>
+
+</div>
+
+
+<div class="story-card">
+
+<div class="motivation-placeholder">
+📷
+</div>
+
+<h3>.....</h3>
+
+<p>
+You can add more inspiring people here.
+Leave space for their image and their story.
+</p>
+
+<p class="motivation-quote">
+"Inspiration can come from anyone."
+</p>
+
+</div>
+
+</div>
+        
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const API = "http://127.0.0.1:5000";
+    let authMode = "login";
+    let currentUser = JSON.parse(localStorage.getItem("signlearnUser")) || null;
+
+    // You said you already have sign images.
+    // Put them in images folder like images/A.jpg, images/B.jpg, ...
+   const signGuide = {
+
+A:{
+en:"Make a fist and keep your thumb resting on the side of your hand.",
+hi:"मुट्ठी बंद करें और अंगूठे को हाथ के किनारे रखें।"
+},
+
+B:{
+en:"Keep all fingers straight upward and fold your thumb across the palm.",
+hi:"सारी उंगलियाँ सीधी ऊपर रखें और अंगूठे को हथेली पर मोड़ें।"
+},
+
+C:{
+en:"Curve your fingers and thumb to form a C shape.",
+hi:"उंगलियों और अंगूठे को मोड़कर C का आकार बनाएं।"
+},
+
+D:{
+en:"Raise your index finger up and touch the thumb to the other fingers.",
+hi:"तर्जनी उंगली ऊपर रखें और अंगूठे को बाकी उंगलियों से मिलाएं।"
+},
+
+E:{
+en:"Curl all fingers toward the palm and place the thumb across them.",
+hi:"सभी उंगलियों को हथेली की ओर मोड़ें और अंगूठे को उनके ऊपर रखें।"
+},
+
+F:{
+en:"Touch the thumb and index finger together forming a circle, keep other fingers straight.",
+hi:"अंगूठा और तर्जनी को मिलाकर गोल बनाएं और बाकी उंगलियाँ सीधी रखें।"
+},
+
+G:{
+en:"Point your index finger sideways while the thumb stays parallel.",
+hi:"तर्जनी उंगली को साइड में रखें और अंगूठा उसके साथ रखें।"
+},
+
+H:{
+en:"Extend index and middle fingers sideways together.",
+hi:"तर्जनी और मध्य उंगली को साथ में साइड में सीधा रखें।"
+},
+
+I:{
+en:"Raise your pinky finger while other fingers stay folded.",
+hi:"छोटी उंगली ऊपर रखें और बाकी उंगलियाँ मुड़ी रहें।"
+},
+
+J:{
+en:"Raise the pinky finger and draw the letter J in the air.",
+hi:"छोटी उंगली ऊपर रखकर हवा में J बनाएं।"
+},
+
+K:{
+en:"Raise index and middle finger and place thumb between them.",
+hi:"तर्जनी और मध्य उंगली ऊपर रखें और अंगूठा उनके बीच रखें।"
+},
+
+L:{
+en:"Raise index finger and thumb to form an L shape.",
+hi:"तर्जनी और अंगूठे को L आकार में रखें।"
+},
+
+M:{
+en:"Fold three fingers over the thumb.",
+hi:"तीन उंगलियों को अंगूठे के ऊपर मोड़ें।"
+},
+
+N:{
+en:"Fold two fingers over the thumb.",
+hi:"दो उंगलियों को अंगूठे के ऊपर मोड़ें।"
+},
+
+O:{
+en:"Touch all fingers with the thumb forming a round O shape.",
+hi:"सभी उंगलियों को अंगूठे से मिलाकर O बनाएं।"
+},
+
+P:{
+en:"Point the index finger downward while thumb touches middle finger.",
+hi:"तर्जनी उंगली नीचे रखें और अंगूठा मध्य उंगली को छुए।"
+},
+
+Q:{
+en:"Point the index finger downward and thumb slightly forward.",
+hi:"तर्जनी उंगली नीचे रखें और अंगूठा आगे रखें।"
+},
+
+R:{
+en:"Cross the index and middle fingers.",
+hi:"तर्जनी और मध्य उंगलियों को क्रॉस करें।"
+},
+
+S:{
+en:"Make a fist and place thumb over the fingers.",
+hi:"मुट्ठी बनाकर अंगूठे को उंगलियों के ऊपर रखें।"
+},
+
+T:{
+en:"Place the thumb between the index and middle finger.",
+hi:"अंगूठे को तर्जनी और मध्य उंगली के बीच रखें।"
+},
+
+U:{
+en:"Raise index and middle fingers together upward.",
+hi:"तर्जनी और मध्य उंगली को साथ में ऊपर रखें।"
+},
+
+V:{
+en:"Raise index and middle fingers apart forming a V shape.",
+hi:"तर्जनी और मध्य उंगली को V आकार में फैलाएं।"
+},
+
+W:{
+en:"Raise index, middle, and ring fingers upward.",
+hi:"तर्जनी, मध्य और अनामिका उंगलियों को ऊपर रखें।"
+},
+
+X:{
+en:"Bend the index finger slightly like a hook.",
+hi:"तर्जनी उंगली को हल्का मोड़कर हुक जैसा बनाएं।"
+},
+
+Y:{
+en:"Raise the thumb and pinky finger while other fingers stay folded.",
+hi:"अंगूठा और छोटी उंगली ऊपर रखें और बाकी उंगलियाँ मुड़ी रहें।"
+},
+
+Z:{
+en:"Draw the letter Z in the air using the index finger.",
+hi:"तर्जनी उंगली से हवा में Z बनाएं।"
+}
+
+};
+
+    function showPage(pageId) {
+      document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+      });
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.remove("active");
+        if (btn.dataset.page === pageId) {
+          btn.classList.add("active");
+        }
+      });
+
+      const targetPage = document.getElementById(pageId);
+      if (targetPage) targetPage.classList.add("active");
+
+      updateAllUI();
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => showPage(btn.dataset.page));
+    });
+
+    function toggleAuthMode() {
+      authMode = authMode === "login" ? "signup" : "login";
+
+      document.getElementById("authTitle").innerText =
+        authMode === "login" ? "Login" : "Sign Up";
+
+      document.getElementById("authBtn").innerText =
+        authMode === "login" ? "Login" : "Create Account";
+
+      document.getElementById("switchLabel").innerText =
+        authMode === "login" ? "Don't have an account?" : "Already have an account?";
+
+      document.getElementById("switchBtn").innerText =
+        authMode === "login" ? "Sign up" : "Login";
+
+      document.getElementById("nameGroup").classList.toggle("hidden", authMode === "login");
+    }
+
+    async function handleAuth() {
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (!email || !password || (authMode === "signup" && !name)) {
+        alert("Please fill all required fields");
+        return;
+      }
+
+      const payload =
+        authMode === "signup"
+          ? { name, email, password }
+          : { email, password };
+
+      try {
+        const res = await fetch(`${API}/${authMode}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          alert(data.error || "Something went wrong");
+          return;
+        }
+
+        currentUser = data.user;
+        localStorage.setItem("signlearnUser", JSON.stringify(currentUser));
+        updateAllUI();
+        showPage("profile");
+      } catch (error) {
+        console.error(error);
+        alert("Server connection failed. Make sure Flask app is running.");
+      }
+    }
+
+    function updateSidebar() {
+      const sidebarStatus = document.getElementById("sidebarStatus");
+      if (!sidebarStatus) return;
+
+      if (currentUser) {
+        sidebarStatus.innerText = `${currentUser.name} • Level ${currentUser.current_level}`;
+      } else {
+        sidebarStatus.innerText = "Login to save progress";
+      }
+    }
+
+    function updateHomeUI() {
+      const level = currentUser?.current_level || "A";
+      const xp = currentUser?.xp || 0;
+      const unlocked = currentUser?.unlocked_levels?.join(", ") || "A";
+
+      const homeLevel = document.getElementById("homeLevel");
+      const homeXP = document.getElementById("homeXP");
+      const homeUnlocked = document.getElementById("homeUnlocked");
+
+      if (homeLevel) homeLevel.innerText = level;
+      if (homeXP) homeXP.innerText = xp;
+      if (homeUnlocked) homeUnlocked.innerText = unlocked;
+    }
+
+    function updateProfileUI() {
+      const xp = currentUser?.xp || 0;
+      const level = currentUser?.current_level || "A";
+      const unlocked = currentUser?.unlocked_levels?.join(", ") || "A";
+      const percent = Math.min((xp / 100) * 100, 100);
+
+      const profileName = document.getElementById("profileName");
+      const profileEmail = document.getElementById("profileEmail");
+      const profileXP = document.getElementById("profileXP");
+      const profileXP2 = document.getElementById("profileXP2");
+      const profileLevel = document.getElementById("profileLevel");
+      const profileUnlocked = document.getElementById("profileUnlocked");
+      const progressFill = document.getElementById("progressFill");
+
+      if (profileName) profileName.innerText = currentUser?.name || "Guest User";
+      if (profileEmail) profileEmail.innerText = currentUser?.email || "Not logged in";
+      if (profileXP) profileXP.innerText = xp;
+      if (profileXP2) profileXP2.innerText = xp;
+      if (profileLevel) profileLevel.innerText = level;
+      if (profileUnlocked) profileUnlocked.innerText = unlocked;
+      if (progressFill) progressFill.style.width = `${percent}%`;
+    }
+
+    function updatePracticeUI() {
+      const target = currentUser?.current_level || "A";
+      const guide = signGuide[target] || signGuide["A"];
+
+      const targetSign = document.getElementById("targetSign");
+      const guideEn = document.getElementById("guideEn");
+      const guideHi = document.getElementById("guideHi");
+      const signImage = document.getElementById("signImage");
+      const currentLevelText = document.getElementById("currentLevelText");
+
+      if (targetSign) targetSign.innerText = target;
+      if (guideEn) guideEn.innerText = guide.en || "Follow the hand shape carefully.";
+      if (guideHi) guideHi.innerText = guide.hi || "हाथ की मुद्रा को ध्यान से बनाएं।";
+      if (currentLevelText) currentLevelText.innerText = target;
+
+    }
+
+    function updateAllUI() {
+      updateSidebar();
+      updateHomeUI();
+      updateProfileUI();
+      updatePracticeUI();
+    }
+
+    async function startCamera() {
+      const video = document.getElementById("video");
+      if (!video) return;
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        video.srcObject = stream;
+      } catch (error) {
+        console.error(error);
+        alert("Unable to access camera");
+      }
+    }
+
+    async function captureAndPredict() {
+      const video = document.getElementById("video");
+      const canvas = document.getElementById("canvas");
+      const detectedSign = document.getElementById("detectedSign");
+      const feedbackText = document.getElementById("feedbackText");
+      const accuracyText = document.getElementById("accuracyText");
+      const xpEarned = document.getElementById("xpEarned");
+
+      if (!video || !canvas) return;
+
+      if (!video.srcObject) {
+        alert("Start camera first");
+        return;
+      }
+
+      if (!currentUser) {
+        alert("Please login first");
+        showPage("login");
+        return;
+      }
+
+      const ctx = canvas.getContext("2d");
+
+          const vw = video.videoWidth || 640;
+          const vh = video.videoHeight || 480;
+
+          const cropSize = Math.min(vw, vh) * 0.32;
+          const sx = (vw - cropSize) / 2;
+          const sy = (vh - cropSize) / 2;
+
+             canvas.width = 64;
+             canvas.height = 64;
+
+          ctx.drawImage(video, sx, sy, cropSize, cropSize, 0, 0, 64, 64);
+
+      canvas.toBlob(async (blob) => {
+        if (!blob) {
+          alert("Could not capture image");
+          return;
+        }
+
+        const formData = new FormData();
+        formData.append("image", blob, "frame.jpg");
+
+        try {
+          feedbackText.innerText = "Checking sign...";
+          accuracyText.innerText = "...";
+          xpEarned.innerText = "0";
+
+          const predictRes = await fetch(`${API}/predict`, {
+            method: "POST",
+            body: formData
+          });
+
+          const predictData = await predictRes.json();
+
+          if (!predictRes.ok) {
+            feedbackText.innerText = predictData.error || "Prediction failed";
+            return;
+          }
+
+          detectedSign.innerText = predictData.sign;
+
+          const resultRes = await fetch(`${API}/practice-result`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              user_id: currentUser.id,
+              target_sign: currentUser.current_level,
+              predicted_sign: predictData.sign
+            })
+          });
+
+          const resultData = await resultRes.json();
+
+          if (!resultRes.ok) {
+            feedbackText.innerText = resultData.error || "Failed to save result";
+            return;
+          }
+
+          feedbackText.innerHTML = resultData.correct
+            ? `<span class="ok">${resultData.feedback}</span>`
+            : `<span class="bad">${resultData.feedback}</span>`;
+
+          accuracyText.innerText = resultData.correct ? "100%" : "35%";
+          let levelXP = {
+A:10,
+B:15,
+C:20,
+D:25,
+E:30,
+F:35,
+G:40,
+H:45,
+I:50
+};
+
+let reward = levelXP[currentUser.current_level] || 10;
+
+xpEarned.innerText = resultData.correct ? reward : 0;
+
+          currentUser.xp = resultData.xp;
+          currentUser.current_level = resultData.current_level;
+          currentUser.unlocked_levels = resultData.unlocked_levels;
+
+          localStorage.setItem("signlearnUser", JSON.stringify(currentUser));
+          updateAllUI();
+
+          if (resultData.correct) {
+            setTimeout(() => {
+              alert(`Correct! Next level: ${resultData.current_level}`);
+            }, 200);
+          }
+        } catch (error) {
+          console.error(error);
+          feedbackText.innerText = "Server connection failed";
+        }
+      }, "image/jpeg");
+    }
+
+    updateAllUI();
+  </script>
+</body>
+</html>
